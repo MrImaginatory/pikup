@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Marry Me? 💖</title>
+  
+  <!-- Google Fonts - Child-like handwriting typography (Indie Flower & Caveat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Indie+Flower&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating Pink Hearts Ambient Background -->
+  <div class="floating-hearts-bg" id="floatingHeartsBg"></div>
+
+  <!-- Embedded High-Performance Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Premium Top Navigation in Pinterest Style -->
+  <header class="primary-nav">
+    <div class="nav-left">
+      <span class="brand-logo">💍</span>
+      <span class="brand-name">MarryMe?</span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-cta" id="navCta">Sign Up for Love</button>
+    </div>
+  </header>
+
+  <!-- Main Viewport Wrapper -->
+  <main class="main-container">
+    <!-- Center Proposal Card (modal-card-large style) -->
+    <div class="proposal-card" id="proposalCard">
+      <h1 class="proposal-heading" id="mainHeading">Will you marry me?</h1>
+      
+      <!-- GIF Container (pin-card shape geometric style) -->
+      <div class="gif-frame">
+        <img id="mainGif" src="" alt="Will you marry me?" loading="lazy">
+      </div>
+      
+      <!-- Action Buttons -->
+      <div class="button-container" id="buttonContainer">
+        <button id="yesBtn" class="button-primary">Yes</button>
+        <button id="noBtn" class="button-secondary">No</button>
+      </div>
+
+      <!-- Success Content (Hidden by default, fades in) -->
+      <div id="successContainer" class="success-container hidden">
+        <h2 class="success-heading">OMGGG YES! 💍✨</h2>
+        <p class="success-message">I knew you'd say yes! My heart is completely full! 💖</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

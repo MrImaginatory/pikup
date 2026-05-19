@@ -1,0 +1,342 @@
+/* DESIGN SYSTEM - PINTEREST INSPIRED FOR MARRIAGE PROPOSAL */
+
+:root {
+  /* Brand Colors */
+  --color-primary: #e60023; /* Pinterest Red */
+  --color-primary-pressed: #cc001f;
+  
+  /* Neutral Surfaces */
+  --color-canvas: #ffffff; /* True white */
+  --color-bg-page: #fbfbf9; /* Soft cream */
+  --color-surface-card: #f6f6f3; /* Warm cream */
+  --color-secondary-bg: #e5e5e0; /* Secondary button grey-cream */
+  --color-secondary-pressed: #c8c8c1;
+  --color-hairline: #dadad3;
+  
+  /* Text */
+  --color-ink: #000000;
+  --color-charcoal: #262622;
+  --color-mute: #62625b;
+  
+  /* Shapes */
+  --rounded-md: 16px; /* Primary component radius */
+  --rounded-lg: 32px; /* Card/Modal radius */
+  --rounded-full: 9999px; /* Pill radius */
+}
+
+/* Base Reset & Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, button, input, select, textarea, .brand-name, .proposal-heading, .success-heading {
+  font-family: 'Indie Flower', 'Caveat', cursive, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+  color: var(--color-charcoal);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Premium Top Navigation */
+.primary-nav {
+  height: 64px;
+  background-color: var(--color-canvas);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.brand-logo {
+  font-size: 24px;
+  margin-right: 8px;
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: -0.5px;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+}
+
+.nav-cta {
+  background-color: var(--color-primary);
+  color: var(--color-canvas);
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: var(--rounded-full);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-cta:hover {
+  background-color: var(--color-primary-pressed);
+  transform: scale(1.02);
+}
+
+.nav-cta:active {
+  transform: scale(0.98);
+}
+
+/* Main Layout Grid */
+.main-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 40px 24px; /* offset for fixed header */
+  background: transparent;
+}
+
+/* Proposal Card Container (modal-card spec) */
+.proposal-card {
+  background-color: var(--color-canvas);
+  border-radius: var(--rounded-lg);
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.05), 0 2px 12px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(218, 218, 211, 0.5);
+  position: relative;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 10;
+}
+
+.proposal-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Title Typography (display-xl inspired with negative tracking) */
+.proposal-heading {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -1.5px;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* GIF Container (pin-card geometric frame) */
+.gif-frame {
+  width: 100%;
+  height: 250px;
+  background-color: var(--color-surface-card);
+  border-radius: var(--rounded-md);
+  overflow: hidden;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(218, 218, 211, 0.3);
+  position: relative;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.01);
+}
+
+.gif-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+
+/* Action Buttons Grid */
+.button-container {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+  min-height: 54px;
+  position: relative;
+}
+
+/* Primary Button Design (Pinterest Red) */
+.button-primary {
+  background-color: var(--color-primary);
+  color: var(--color-canvas);
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: var(--rounded-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(230, 0, 35, 0.12);
+  z-index: 10;
+}
+
+.button-primary:hover {
+  background-color: var(--color-primary-pressed);
+  box-shadow: 0 6px 16px rgba(230, 0, 35, 0.2);
+}
+
+.button-primary:active {
+  transform: scale(0.95);
+}
+
+/* Secondary Button Design (Grey-Cream) */
+.button-secondary {
+  background-color: var(--color-secondary-bg);
+  color: var(--color-ink);
+  border: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: var(--rounded-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.15s ease-out, top 0.15s ease-out;
+  z-index: 10;
+}
+
+.button-secondary:hover {
+  background-color: var(--color-secondary-pressed);
+}
+
+.button-secondary:active {
+  transform: scale(0.95);
+}
+
+/* Jumpy State Specifics */
+.button-secondary.jumpy {
+  transition: left 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), top 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.1s ease;
+}
+
+/* Success Container Styling */
+.success-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: scaleUpIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.success-heading {
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--color-primary);
+  letter-spacing: -1.2px;
+  margin-bottom: 12px;
+}
+
+.success-message {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-mute);
+  line-height: 1.5;
+}
+
+/* Utility / Class Toggles */
+.hidden {
+  display: none !important;
+}
+
+.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+/* Confetti Layer */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Keyframe Animations */
+@keyframes scaleUpIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .proposal-card {
+    padding: 32px 24px;
+  }
+  .proposal-heading {
+    font-size: 28px;
+    letter-spacing: -0.8px;
+  }
+  .gif-frame {
+    height: 200px;
+  }
+  .button-primary, .button-secondary {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+
+/* Floating Pink Hearts Background */
+.floating-hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.bg-heart {
+  position: absolute;
+  color: rgba(255, 71, 103, 0.25);
+  font-size: 24px;
+  animation: floatUp 8s linear infinite;
+  bottom: -50px;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-115vh) rotate(360deg) scale(1.3);
+    opacity: 0;
+  }
+}
+
