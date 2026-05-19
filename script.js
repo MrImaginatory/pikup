@@ -130,22 +130,84 @@ noBtn.addEventListener("mouseenter", () => {
 
 // Function to move the "No" button to a random location in the visible viewport
 function jumpNoButton() {
-    noBtn.classList.add("jumpy");
+    // Check if it's the very first jump to fixed position
+    if (noBtn.style.position !== "fixed") {
+        // Measure where the button is right now relative to the viewport
+        const rect = noBtn.getBoundingClientRect();
+        
+        // Position it exactly there as fixed, without transition yet
+        noBtn.style.position = "fixed";
+        noBtn.style.left = `${rect.left}px`;
+        noBtn.style.top = `${rect.top}px`;
+        noBtn.style.margin = "0";
+        
+        // Move it to body to escape any container CSS transforms
+        document.body.appendChild(noBtn);
+        
+        // Trigger the jump on the next frame so the transition runs smoothly
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                noBtn.classList.add("jumpy");
+                performJump();
+            });
+        });
+    } else {
+        performJump();
+    }
+}
 
-    const buttonRect = noBtn.getBoundingClientRect();
+// Sub-function to perform the safe random jump inside the viewport
+function performJump() {
+    const buttonWidth = noBtn.offsetWidth || 120;
+    const buttonHeight = noBtn.offsetHeight || 48;
     const padding = 24; // Stay away from viewport edges
+    const topOffset = 64 + padding; // Stay below top nav bar
 
-    const maxX = window.innerWidth - buttonRect.width - padding;
-    const maxY = window.innerHeight - buttonRect.height - padding;
+    const maxX = window.innerWidth - buttonWidth - padding;
+    const maxY = window.innerHeight - buttonHeight - padding;
 
-    const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
-    const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+    const minX = padding;
+    const minY = topOffset;
 
-    noBtn.style.position = "fixed";
+    let randomX = minX;
+    if (maxX > minX) {
+        randomX = Math.floor(minX + Math.random() * (maxX - minX));
+    }
+
+    let randomY = minY;
+    if (maxY > minY) {
+        randomY = Math.floor(minY + Math.random() * (maxY - minY));
+    }
+
     noBtn.style.left = `${randomX}px`;
     noBtn.style.top = `${randomY}px`;
-    noBtn.style.margin = "0"; // clear default constraints
 }
+
+// Window resize listener to keep the "No" button inside the screen if viewport changes
+window.addEventListener("resize", () => {
+    if (noBtn.style.position === "fixed") {
+        const buttonWidth = noBtn.offsetWidth || 120;
+        const buttonHeight = noBtn.offsetHeight || 48;
+        const padding = 24;
+        const topOffset = 64 + padding;
+
+        const maxX = window.innerWidth - buttonWidth - padding;
+        const maxY = window.innerHeight - buttonHeight - padding;
+
+        let currentLeft = parseInt(noBtn.style.left) || padding;
+        let currentTop = parseInt(noBtn.style.top) || topOffset;
+
+        // Clamp to safe screen boundaries
+        if (currentLeft < padding) currentLeft = padding;
+        if (maxX > padding && currentLeft > maxX) currentLeft = maxX;
+        
+        if (currentTop < topOffset) currentTop = topOffset;
+        if (maxY > topOffset && currentTop > maxY) currentTop = maxY;
+
+        noBtn.style.left = `${currentLeft}px`;
+        noBtn.style.top = `${currentTop}px`;
+    }
+});
 
 // 4. "Yes" Button Success Logic
 yesBtn.addEventListener("click", () => {
